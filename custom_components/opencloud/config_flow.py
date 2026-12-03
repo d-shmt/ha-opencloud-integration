@@ -28,6 +28,9 @@ from homeassistant.helpers.selector import (
     SelectSelector,
     SelectSelectorConfig,
     SelectSelectorMode,
+    TextSelector,
+    TextSelectorConfig,
+    TextSelectorType,
 )
 
 from .api import (
@@ -206,12 +209,20 @@ class OpenCloudConfigFlow(ConfigFlow, domain=DOMAIN):
                 return await self.async_step_drive_categories()
 
         if auth_type == AUTH_TYPE_TOKEN:
-            schema = vol.Schema({vol.Required(CONF_TOKEN): str})
+            schema = vol.Schema(
+                {
+                    vol.Required(CONF_TOKEN): TextSelector(
+                        TextSelectorConfig(type=TextSelectorType.PASSWORD)
+                    )
+                }
+            )
         else:
             schema = vol.Schema(
                 {
                     vol.Required(CONF_USERNAME): str,
-                    vol.Required(CONF_PASSWORD): str,
+                    vol.Required(CONF_PASSWORD): TextSelector(
+                        TextSelectorConfig(type=TextSelectorType.PASSWORD)
+                    ),
                 }
             )
 
@@ -309,7 +320,13 @@ class OpenCloudConfigFlow(ConfigFlow, domain=DOMAIN):
                 )
 
         if auth_type == AUTH_TYPE_TOKEN:
-            schema = vol.Schema({vol.Required(CONF_TOKEN): str})
+            schema = vol.Schema(
+                {
+                    vol.Required(CONF_TOKEN): TextSelector(
+                        TextSelectorConfig(type=TextSelectorType.PASSWORD)
+                    )
+                }
+            )
         else:
             schema = vol.Schema(
                 {
@@ -317,7 +334,9 @@ class OpenCloudConfigFlow(ConfigFlow, domain=DOMAIN):
                         CONF_USERNAME,
                         default=self._reauth_entry.data.get(CONF_USERNAME, ""),
                     ): str,
-                    vol.Required(CONF_PASSWORD): str,
+                    vol.Required(CONF_PASSWORD): TextSelector(
+                        TextSelectorConfig(type=TextSelectorType.PASSWORD)
+                    ),
                 }
             )
 
